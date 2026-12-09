@@ -20652,6 +20652,7 @@ fieldset{min-width:0}
 .grid>*,.photo-row>*{min-width:0}
 .fpick{min-width:0;max-width:100%}
 .photo-row{min-width:0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body class="notranslate">
@@ -20710,6 +20711,9 @@ fieldset{min-width:0}
 <legend>Beruf</legend>
 <div class="grid">
   <div class="full"><label>Beruf / Berufsbezeichnung <span class="req">*</span></label><select name="beruf" required></select></div>
+  <div class="full" id="wunschBox" hidden><label>Welche Ausbildung suchen Sie? <span class="req">*</span></label><select name="ausbildungWunsch" required disabled></select>
+    <div class="hint">Bitte wählen Sie den Beruf, in dem Sie die Ausbildung machen möchten.</div></div>
+  <div class="full" id="wunschSonstBox" hidden><label>Welche Ausbildung genau? <span class="req">*</span></label><input name="ausbildungSonst" disabled placeholder="Bitte selbst eintragen"></div>
 </div>
 </fieldset>
 
@@ -20729,14 +20733,26 @@ fieldset{min-width:0}
 
 <fieldset>
 <legend>Beruflicher Werdegang</legend>
+<p class="hint" style="margin:0 0 12px"><b>Bitte tragen Sie hier nur Berufserfahrung im Gesundheitsbereich ein.</b> Tätigkeiten in anderen Branchen gehören nicht in den Lebenslauf.</p>
 <div id="expList"></div>
 <button type="button" class="add" id="addExp">+ Weitere Berufserfahrung hinzufügen</button>
 </fieldset>
 
-<fieldset>
+<fieldset id="eduFs">
 <legend>Ausbildung</legend>
 <div id="eduList"></div>
 <button type="button" class="add" id="addEdu">+ Weitere Ausbildung hinzufügen</button>
+</fieldset>
+
+<fieldset id="abiFs" hidden disabled>
+<legend>Schulabschluss (Abitur)</legend>
+<p class="hint" style="margin:0 0 12px">Sie haben noch keine Berufsausbildung? Dann tragen Sie hier Ihr Abitur ein.</p>
+<div class="grid">
+  <div><label>Datum des Abiturs <span class="req">*</span></label><input type="date" name="abiDatum" required><div class="hint">Bitte im Kalender auswählen.</div></div>
+  <div><label>Schule <span class="req">*</span></label><input name="abiSchule" required></div>
+  <div><label>Ort (Stadt) <span class="req">*</span></label><input name="abiOrt" required></div>
+  <div><label>Land <span class="req">*</span></label><select name="abiLand" class="country" required></select></div>
+</div>
 </fieldset>
 
 <fieldset>
@@ -20745,10 +20761,12 @@ fieldset{min-width:0}
 <div class="grid">
   <div class="full"><label>Reisepass (Seite mit Foto) <span class="req">*</span></label><input type="file" id="docPass" accept=".pdf,.png,.jpg,.jpeg" required><div class="hint">PDF, PNG oder JPG</div><div class="docerr" id="docPassErr"></div></div>
   <div class="full"><label>Sprachzertifikat (Deutsch) <span class="req cr">*</span></label><input type="file" id="docSprache" accept=".pdf"><div class="hint">Nur PDF. Pflicht, wenn der Stand „Zertifiziert“ ist.</div><div class="docerr" id="docSpracheErr"></div></div>
-  <div class="full"><label>Berufserlaubnis aus dem Heimatland (Original) <span class="req">*</span></label><input type="file" id="docBeruf" accept=".pdf,.png,.jpg,.jpeg" required><div class="hint">PDF, PNG oder JPG</div><div class="docerr" id="docBerufErr"></div></div>
-  <div class="full"><label>Praktikumsunterlagen der Pflegeschule <span class="req">*</span></label><input type="file" id="docPraktikum" accept=".pdf" required multiple><div class="hint">Nur PDF. Mehrere Dateien möglich, jede max. 5 MB.</div><div class="docerr" id="docPraktikumErr"></div></div>
-  <div class="full"><label>Defizitbescheid (optional, falls vorhanden) </label><input type="file" id="docDefizit" accept=".pdf"><div class="hint">Nur PDF</div><div class="docerr" id="docDefizitErr"></div></div>
-  <div class="full"><label>Pflegezertifikat / Abschlusszeugnis (optional) </label><input type="file" id="docPflege" accept=".pdf,.png,.jpg,.jpeg"><div class="hint">PDF, PNG oder JPG</div><div class="docerr" id="docPflegeErr"></div></div>
+  <div class="full" id="cellAbi" hidden><label>Abitur-Diplom (Zeugnis) <span class="req">*</span></label><input type="file" id="docAbi" accept=".pdf,.png,.jpg,.jpeg" required disabled><div class="hint">PDF, PNG oder JPG</div><div class="docerr" id="docAbiErr"></div></div>
+  <div class="full" id="cellAbiNoten" hidden><label>Abitur-Noten (Notenübersicht) <span class="req">*</span></label><input type="file" id="docAbiNoten" accept=".pdf,.png,.jpg,.jpeg" required disabled><div class="hint">PDF, PNG oder JPG. Bitte die Seite mit allen Fächern und Noten hochladen.</div><div class="docerr" id="docAbiNotenErr"></div></div>
+  <div class="full" id="cellBeruf"><label>Berufserlaubnis aus dem Heimatland (Original) <span class="req">*</span></label><input type="file" id="docBeruf" accept=".pdf,.png,.jpg,.jpeg" required><div class="hint">PDF, PNG oder JPG</div><div class="docerr" id="docBerufErr"></div></div>
+  <div class="full" id="cellPraktikum"><label><span id="lblPrakt">Praktikumsunterlagen der Schule / Ausbildungsstätte</span> <span class="req">*</span></label><input type="file" id="docPraktikum" accept=".pdf" required multiple><div class="hint">Nur PDF. Mehrere Dateien möglich, jede max. 5 MB.</div><div class="docerr" id="docPraktikumErr"></div></div>
+  <div class="full" id="cellDefizit"><label>Defizitbescheid (optional, falls vorhanden) </label><input type="file" id="docDefizit" accept=".pdf"><div class="hint">Nur PDF</div><div class="docerr" id="docDefizitErr"></div></div>
+  <div class="full" id="cellPflege"><label><span id="lblPflege">Zertifikat / Abschlusszeugnis</span> (optional) </label><input type="file" id="docPflege" accept=".pdf,.png,.jpg,.jpeg"><div class="hint">PDF, PNG oder JPG</div><div class="docerr" id="docPflegeErr"></div></div>
 </div>
 </fieldset>
 
@@ -20774,7 +20792,7 @@ const CONFIG = {
 
 
 /* ===== Farbe des Lebenslaufs über den Link (?farbe=petrol) ===== */
-const FARBEN = {anthrazit: "2F3E4E", petrol: "0F5E6B", tannengruen: "1E5B4F", bordeaux: "6B2737", stahl: "4A6174", aubergine: "4B2E5E", blau: "1F3A5F"};
+const FARBEN = {anthrazit: "2F3E4E", petrol: "0F5E6B", tannengruen: "1E5B4F", bordeaux: "6B2737", stahl: "4A6174", aubergine: "4B2E5E", blau: "1F3A5F", hellblau: "EEF2FF"};
 const FARB_ALIAS = {a: "anthrazit", b: "petrol", c: "tannengruen", d: "bordeaux", e: "stahl", f: "aubergine", "tannengrün": "tannengruen", gruen: "tannengruen", "grün": "tannengruen", stahlgrau: "stahl"};
 (function(){
   try {
@@ -20956,8 +20974,8 @@ function normLines(v){
     .map(l => l.replace(/^\s*(?:[-–—•*·▪●◦]+\s*|\d{1,2}[.)]\s+)/, "").replace(/\s+/g, " ").trim().replace(/[.;,]+$/, "").trim())
     .filter(Boolean).map(l => l.charAt(0).toUpperCase() + l.slice(1)).join("\n");
 }
-const FIELD_FMT = {vorname: "name", nachname: "name", geburtsort: "title", stadt: "title", strasse: "title", plz: "plain", telefon: "phone", email: "email", beruf: "title", weitereSprachen: "title"};
-const BLOCK_FMT = {arbeitgeber: "title", ort: "title", funktion: "title", feldSonst: "title", extra: "lines", abschluss: "title", schule: "title"};
+const FIELD_FMT = {vorname: "name", nachname: "name", geburtsort: "title", stadt: "title", strasse: "title", plz: "plain", telefon: "phone", email: "email", beruf: "title", abiSchule: "title", abiOrt: "title", ausbildungSonst: "title", weitereSprachen: "title"};
+const BLOCK_FMT = {arbeitgeber: "title", ort: "title", funktion: "title", feldSonst: "title", berufSonst: "title", extra: "lines", abschluss: "title", schule: "title"};
 function normValue(kind, raw){
   const v = stripArabic(String(raw ?? ""));
   const one = v.replace(/\s+/g, " ").trim();
@@ -21018,8 +21036,11 @@ document.querySelectorAll("select.country").forEach(fillCountry);
 /* ===== Berufe, Stationen und fertige Aufgabenlisten ===== */
 const SONST = "Sonstige Station";
 const MIN_TASKS = 4;
+const ANDERES = "Anderes (selbst eintragen)";
+const AZ_ERF = ["Praktikum im Krankenhaus", "Praktikum im Pflegeheim", "Pflegehelfer/in", "Pflegeassistent/in", "Krankenhaus-Hilfskraft", "Ehrenamt / Freiwilligenarbeit im Gesundheitsbereich", "Betreuung von Senioren oder Kranken", "Rotes Kreuz / Rotes Halbmond"];
 const BERUFE = [
   ["Pflegefachfrau/Pflegefachmann (Gesundheits- und Krankenpfleger/in)", "pflege"],
+  ["Ausbildung gesucht (Abitur)", "azubi"],
   ["Gesundheits- und Kinderkrankenpfleger/in", "pflege"],
   ["Altenpfleger/in", "pflege"],
   ["Fachpflegekraft Intensivpflege und Anästhesie", "pflege"],
@@ -21126,6 +21147,7 @@ const TPL = {
       <div><label>Land <span class="req">*</span></label><select data-k="land" class="country" required></select></div>
       <div><label>Funktion <span class="req">*</span></label><input data-k="funktion" required placeholder="z. B. Fachkraft"></div>
       <div class="full"><label>Beruf <span class="req">*</span></label><select data-k="beruf" required></select></div>
+      <div class="full sonstB" style="display:none"><label>Bezeichnung Ihrer Tätigkeit <span class="req">*</span></label><input data-k="berufSonst" placeholder="z. B. Praktikum in der Apotheke"></div>
       <div class="full"><label>Station / Abteilung <span class="req">*</span></label><select data-k="feld" required></select>
         <div class="hint">Bitte nur eine Abteilung pro Eintrag. Für jede weitere Abteilung bitte einen neuen Eintrag mit eigenem Zeitraum hinzufügen.</div></div>
       <div class="full sonst" style="display:none"><label>Name der Station / Abteilung <span class="req">*</span></label><input data-k="feldSonst" placeholder="z. B. Schmerzambulanz"></div>
@@ -21188,20 +21210,24 @@ function addBlock(kind){
 
 /* ===== Beruf, Station und Aufgaben ===== */
 const groupOf = b => { const x = BERUFE.find(r => r[0] === b); return x ? x[1] : ""; };
-const stationNames = b => { const g = groupOf(b); if (!g) return []; return (STATIONEN[g] ? Object.keys(STATIONEN[g]) : MANUELL).concat(SONST); };
-const taskList = (b, st) => { const g = groupOf(b); return (g && STATIONEN[g] && STATIONEN[g][st]) || null; };
-function fillBeruf(sel, keep){
+const stationNames = b => { if (isAzubi()) return b ? MANUELL.concat(SONST) : []; const g = groupOf(b); if (!g) return []; return (STATIONEN[g] ? Object.keys(STATIONEN[g]) : MANUELL).concat(SONST); };
+const isPflegeGrp = () => groupOf($('[name="beruf"]').value) === "pflege";
+const isAzubi = () => groupOf($('[name="beruf"]').value) === "azubi";
+const taskList = (b, st) => { if (isAzubi()) return null; const g = groupOf(b); return (g && STATIONEN[g] && STATIONEN[g][st]) || null; };
+function fillBeruf(sel, keep, noAzubi){
   sel.textContent = ""; sel.appendChild(new Option("Bitte wählen", ""));
-  BERUFE.forEach(r => sel.appendChild(new Option(r[0], r[0])));
-  if (keep) sel.value = BERUFE.some(r => r[0] === keep) ? keep : "";
+  if (noAzubi && isAzubi()) AZ_ERF.concat(ANDERES).forEach(n => sel.appendChild(new Option(n, n)));
+  else BERUFE.forEach(r => { if (!(noAzubi && r[1] === "azubi")) sel.appendChild(new Option(r[0], r[0])); });
+  if (keep) sel.value = [...sel.options].some(o => o.value === keep) ? keep : "";
 }
+(function(){ const s = $('[name="ausbildungWunsch"]'); s.appendChild(new Option("Bitte wählen", "")); BERUFE.forEach(r => { if (r[1] !== "azubi") s.appendChild(new Option(r[0], r[0])); }); s.appendChild(new Option(ANDERES, ANDERES)); })();
 fillBeruf($('[name="beruf"]'), "");
 function wireExp(div){
   const q = k => div.querySelector('[data-k="' + k + '"]');
-  const sB = q("beruf"), sF = q("feld"), iS = q("feldSonst"), ta = q("extra");
+  const sB = q("beruf"), sF = q("feld"), iS = q("feldSonst"), ta = q("extra"), iB = q("berufSonst"), bW = div.querySelector(".sonstB");
   const wrap = div.querySelector(".tasks-wrap"), box = div.querySelector(".tasks"), cnt = div.querySelector(".tcount");
   const sonW = div.querySelector(".sonst"), xW = div.querySelector(".extraW"), xL = div.querySelector(".extraL"), xH = div.querySelector(".extraH");
-  fillBeruf(sB, $('[name="beruf"]').value);
+  fillBeruf(sB, $('[name="beruf"]').value, true);
   const updCount = () => {
     const n = box.querySelectorAll(".tk:checked").length, t = box.querySelectorAll(".tk").length;
     cnt.textContent = n + " von " + t + " Aufgaben ausgewählt (mindestens " + MIN_TASKS + ")";
@@ -21224,12 +21250,13 @@ function wireExp(div){
     } else { wrap.style.display = "none"; box.textContent = ""; box.dataset.st = ""; }
     xW.style.display = st ? "" : "none";
     ta.required = manual;
-    xL.textContent = manual ? "Ihre Aufgaben (mindestens 4, eine pro Zeile) *" : "Weitere Aufgaben (optional)";
-    xH.textContent = manual ? "Bitte beschreiben Sie Ihre Aufgaben in ganzen Sätzen, mindestens 4 Zeilen mit je mindestens 3 Wörtern (zusammen mindestens 25 Wörter)."
+    xL.textContent = manual ? (isAzubi() ? "Ihre Aufgaben (2 bis 12, eine pro Zeile) *" : "Ihre Aufgaben (mindestens 4, eine pro Zeile) *") : "Weitere Aufgaben (optional)";
+    xH.textContent = manual ? (isAzubi() ? "Bitte beschreiben Sie Ihre Aufgaben in ganzen Sätzen: 2 bis 12 Zeilen, jede Zeile mit mindestens 3 Wörtern." : "Bitte beschreiben Sie Ihre Aufgaben in ganzen Sätzen, mindestens 4 Zeilen mit je mindestens 3 Wörtern (zusammen mindestens 25 Wörter).")
       : "Nur ausfüllen, wenn Sie etwas ergänzen möchten. Eine Aufgabe pro Zeile, mindestens 3 Wörter. Leer lassen ist in Ordnung.";
     updCount();
   };
   div._onBeruf = () => {
+    const bs = sB.value === ANDERES; bW.style.display = bs ? "" : "none"; iB.required = bs; if (!bs) iB.value = "";
     const cur = sF.value;
     sF.textContent = ""; sF.appendChild(new Option(sB.value ? "Bitte wählen" : "Bitte zuerst den Beruf wählen", ""));
     stationNames(sB.value).forEach(n => sF.appendChild(new Option(n, n)));
@@ -21246,6 +21273,28 @@ $('[name="beruf"]').addEventListener("change", e => {
   });
 });
 
+
+/* ===== Anzeige je nach Beruf (Ausbildung gesucht / Pflege / andere) ===== */
+function setOn(el, on){ el.hidden = !on; if (el.tagName === "FIELDSET") el.disabled = !on; else el.querySelectorAll("input,select,textarea").forEach(i => { i.disabled = !on; }); }
+function syncWunsch(az){
+  const on = az && $('[name="ausbildungWunsch"]').value === ANDERES;
+  setOn($("#wunschSonstBox"), on); $('[name="ausbildungSonst"]').required = on; if (!on) $('[name="ausbildungSonst"]').value = "";
+}
+$('[name="ausbildungWunsch"]').addEventListener("change", () => syncWunsch(isAzubi()));
+function applyBerufUI(){
+  const g = groupOf($('[name="beruf"]').value), az = g === "azubi", pf = g === "pflege";
+  setOn($("#eduFs"), !az); setOn($("#abiFs"), az);
+  setOn($("#cellAbi"), az); setOn($("#cellAbiNoten"), az);
+  setOn($("#wunschBox"), az); syncWunsch(az);
+  ["cellBeruf", "cellPraktikum", "cellDefizit", "cellPflege"].forEach(id => setOn($("#" + id), !az));
+  $("#lblPrakt").textContent = pf ? "Praktikumsunterlagen der Pflegeschule" : "Praktikumsunterlagen der Schule / Ausbildungsstätte";
+  $("#lblPflege").textContent = pf ? "Pflegezertifikat / Abschlusszeugnis" : "Zertifikat / Abschlusszeugnis";
+  MIN.exp = az ? 0 : 1;
+  if (!az && !document.querySelector("#expList .block")) addBlock("exp");
+  document.querySelectorAll("#expList .block").forEach(b => { const s = b.querySelector('[data-k="beruf"]'); fillBeruf(s, s.value, true); b._onBeruf(); });
+  renumber("exp");
+}
+$('[name="beruf"]').addEventListener("change", applyBerufUI);
 /* ===== Kinder ===== */
 const KINDER_ALTER = ["unter 1 Jahr", "1 Jahr"].concat(Array.from({length: 24}, (_, i) => (i + 2) + " Jahre"));
 function buildKinder(){
@@ -21270,6 +21319,7 @@ function collect(kind){
     b.querySelectorAll("[data-k]").forEach(el => { o[el.dataset.k] = el.type === "checkbox" ? el.checked : esc(el.value); });
     if (kind === "exp") {
       o.feldText = o.feld === SONST ? o.feldSonst : o.feld;
+      o.berufText = o.beruf === ANDERES ? o.berufSonst : o.beruf;
       o.auswahl = [...b.querySelectorAll(".tk:checked")].map(c => c.dataset.t);
       const extraLines = String(o.extra || "").split("\n").map(s => s.trim()).filter(Boolean);
       o.aufgaben = o.auswahl.concat(extraLines).join("\n");
@@ -21279,7 +21329,7 @@ function collect(kind){
 }
 $("#addExp").onclick = () => addBlock("exp");
 $("#addEdu").onclick = () => addBlock("edu");
-addBlock("exp"); addBlock("edu");
+addBlock("exp"); addBlock("edu"); applyBerufUI();
 
 /* ===== Zertifikat nur Pflicht, wenn "Zertifiziert" ===== */
 function syncCert(){
@@ -21374,7 +21424,7 @@ async function buildDocx(d){
     width: {size: RW, type: WidthType.DXA}, borders: noB,
     margins: {top: 100, bottom: 100, left: 150, right: 100}, children
   });
-  const label = t => P(t, {bold: true, color: "FFFFFF", size: 20});
+  const label = t => P(t, {bold: true, color: (CONFIG.blue === "EEF2FF" ? "10305A" : "FFFFFF"), size: 20});
   const row = (l, kids) => new TableRow({children: [side(l), main(kids)]});
 
   // Foto
@@ -21407,7 +21457,7 @@ async function buildDocx(d){
     kv([["Kandidaten-ID", d.id]], 2400),
     new Paragraph({spacing: {before: 60, after: 160}, children: [new TextRun({text: `${d.nachname}, ${d.vorname}`, size: 32, font: "Arial"})]}),
     kv([
-      ["Beruf", d.beruf],
+      ["Beruf", d.berufCv || d.beruf],
       ["Herkunftsland", d.herkunftsland],
       ["Sprachkenntnisse", d.niveau],
       ["Stand Sprachausbildung", d.stand],
@@ -21440,10 +21490,10 @@ async function buildDocx(d){
     expKids.push(kv([
       ["Zeitraum", `von ${fmtMonth(e.von)}   bis ${e.heute ? "heute" : fmtMonth(e.bis)}`],
       ["Arbeitgeber", e.arbeitgeber], ["Ort", e.ort], ["Land", e.land], ["Funktion", e.funktion],
-      ["Beruf", e.beruf], ["Tätigkeitsfeld", e.feldText || e.feld], ["Kernaufgaben", e.aufgaben]
+      ["Beruf", e.berufText || e.beruf], ["Tätigkeitsfeld", e.feldText || e.feld], ["Kernaufgaben", e.aufgaben]
     ]), gap());
   });
-  rows.push(row([label("BERUFLICHER WERDEGANG")], expKids));
+  if (expKids.length) rows.push(row([label("BERUFLICHER WERDEGANG")], expKids));
 
   // Ausbildung
   const eduKids = [];
@@ -21451,7 +21501,8 @@ async function buildDocx(d){
     ["Zeitraum", `von ${fmtMonth(e.von)}   bis ${fmtMonth(e.bis)}`],
     ["Abschluss", e.abschluss], ["Schule/Uni", e.schule], ["Ort", e.ort], ["Land", e.land]
   ]), gap()));
-  rows.push(row([label("AUSBILDUNG")], eduKids));
+  if (d.azubi) rows.push(row([label("SCHULBILDUNG")], [kv([["Abschluss", "Abitur"], ["Datum des Abiturs", fmtDate(d.abiDatum)], ["Schule", d.abiSchule], ["Ort", d.abiOrt], ["Land", d.abiLand]]), gap()]));
+  else rows.push(row([label("AUSBILDUNG")], eduKids));
 
   // Studium
   if (d.uni.length) {
@@ -21495,15 +21546,15 @@ async function buildPdf(d){
   } catch (e) {}
   let y = 0;
   const chrome = () => {
-    doc.setFillColor(...BLUE); doc.roundedRect(SX, TOP, SW, BOT - TOP, 4, 4, "F");
+    doc.setFillColor(...BLUE); if (CONFIG.blue === "EEF2FF") { doc.setDrawColor(154, 169, 232); doc.setLineWidth(0.3); doc.roundedRect(SX, TOP, SW, BOT - TOP, 4, 4, "FD"); } else doc.roundedRect(SX, TOP, SW, BOT - TOP, 4, 4, "F");
     if (logo) { const lh = 15, lw = logo.w * lh / logo.h; doc.addImage(logo.data, "PNG", SX, 9, lw, lh); }
-    else { doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(...BLUE); doc.text("VALORIS Recruiting", SX, 20); }
+    else { doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(16, 48, 90); doc.text("VALORIS Recruiting", SX, 20); }
     doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.setTextColor(...DARK); doc.text("BEWERBERPROFIL", 80, 20);
   };
   const newPage = first => { if (!first) doc.addPage(); chrome(); y = TOP + 8; };
   const need = h => { if (y + h > BOT) newPage(false); };
   const sideLabel = t => {
-    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); if (CONFIG.blue === "EEF2FF") doc.setTextColor(16, 48, 90); else doc.setTextColor(255, 255, 255);
     doc.text(doc.splitTextToSize(t, SW - 8), SX + 4, y);
   };
   const kv = rows => {
@@ -21531,7 +21582,7 @@ async function buildPdf(d){
   doc.setFont("helvetica", "normal"); doc.setFontSize(15); doc.setTextColor(30, 30, 30);
   doc.text(`${d.nachname}, ${d.vorname}`, CX, y + 3); y += 10;
   kv([
-    ["Beruf", d.beruf], ["Herkunftsland", d.herkunftsland], ["Sprachkenntnisse", d.niveau],
+    ["Beruf", d.berufCv || d.beruf], ["Herkunftsland", d.herkunftsland], ["Sprachkenntnisse", d.niveau],
     ["Stand Sprachausbildung", d.stand], ["Berufserfahrung (Jahre)", expDuration(d.exp)]
   ]);
   y += 6;
@@ -21550,16 +21601,17 @@ async function buildPdf(d){
     kv(spr);
   });
 
-  section("BERUFLICHER WERDEGANG", () => d.exp.forEach((e, i) => {
+  if (d.exp.length) section("BERUFLICHER WERDEGANG", () => d.exp.forEach((e, i) => {
     if (i) y += 4;
     kv([
       ["Zeitraum", `von ${fmtMonth(e.von)}   bis ${e.heute ? "heute" : fmtMonth(e.bis)}`],
       ["Arbeitgeber", e.arbeitgeber], ["Ort", e.ort], ["Land", e.land], ["Funktion", e.funktion],
-      ["Beruf", e.beruf], ["Tätigkeitsfeld", e.feldText || e.feld], ["Kernaufgaben", e.aufgaben]
+      ["Beruf", e.berufText || e.beruf], ["Tätigkeitsfeld", e.feldText || e.feld], ["Kernaufgaben", e.aufgaben]
     ]);
   }));
 
-  section("AUSBILDUNG", () => d.edu.forEach((e, i) => {
+  if (d.azubi) section("SCHULBILDUNG", () => kv([["Abschluss", "Abitur"], ["Datum des Abiturs", fmtDate(d.abiDatum)], ["Schule", d.abiSchule], ["Ort", d.abiOrt], ["Land", d.abiLand]]));
+  else section("AUSBILDUNG", () => d.edu.forEach((e, i) => {
     if (i) y += 4;
     kv([["Zeitraum", `von ${fmtMonth(e.von)}   bis ${fmtMonth(e.bis)}`], ["Abschluss", e.abschluss], ["Schule/Uni", e.schule], ["Ort", e.ort], ["Land", e.land]]);
   }));
@@ -21627,7 +21679,9 @@ const DOCS = [
   {id: "docBeruf", key: "Berufserlaubnis_Heimatland", types: ["pdf", "png", "jpg", "jpeg"]},
   {id: "docPraktikum", key: "Praktikumsunterlagen", types: ["pdf"]},
   {id: "docDefizit", key: "Defizitbescheid", types: ["pdf"]},
-  {id: "docPflege", key: "Pflegezertifikat", types: ["pdf", "png", "jpg", "jpeg"]}
+  {id: "docPflege", key: "Pflegezertifikat", types: ["pdf", "png", "jpg", "jpeg"]},
+  {id: "docAbi", key: "Abitur_Diplom", types: ["pdf", "png", "jpg", "jpeg"]},
+  {id: "docAbiNoten", key: "Abitur_Noten", types: ["pdf", "png", "jpg", "jpeg"]}
 ];
 const extOf = f => f.name.split(".").pop().toLowerCase();
 function shrinkImage(f, maxDim){
@@ -21699,7 +21753,7 @@ checkTranslation();
 
 /* ===== Formularfelder, die im Paket gespeichert werden ===== */
 const FIELD_NAMES = ["vorname", "nachname", "geburtsdatum", "geburtsort", "nationalitaet", "herkunftsland", "geschlecht", "familienstand",
-  "strasse", "plz", "stadt", "wohnland", "fuehrerschein", "telefon", "email", "beruf", "niveau", "stand", "zertTyp", "zertDatum", "weitereSprachen", "kinderAnzahl", "kinderAlter1", "kinderAlter2", "kinderAlter3", "kinderAlter4", "kinderAlter5", "kinderAlter6", "kinderAlter7", "kinderAlter8", "kinderAlter9", "kinderAlter10"];
+  "strasse", "plz", "stadt", "wohnland", "fuehrerschein", "telefon", "email", "beruf", "ausbildungWunsch", "ausbildungSonst", "abiDatum", "abiSchule", "abiOrt", "abiLand", "niveau", "stand", "zertTyp", "zertDatum", "weitereSprachen", "kinderAnzahl", "kinderAlter1", "kinderAlter2", "kinderAlter3", "kinderAlter4", "kinderAlter5", "kinderAlter6", "kinderAlter7", "kinderAlter8", "kinderAlter9", "kinderAlter10"];
 
 /* ===== Paket wieder laden ===== */
 const IMPORT_MAX = 40 * 1024 * 1024;
@@ -21726,7 +21780,7 @@ function setFiles(input, files){
 
 function applyExpSpecial(blk, item){
   const q = k => blk.querySelector('[data-k="' + k + '"]');
-  fillField(q("beruf"), item.beruf); blk._onBeruf();
+  fillField(q("beruf"), item.beruf); blk._onBeruf(); fillField(q("berufSonst"), item.berufSonst);
   const sel = q("feld");
   fillField(sel, item.feld);
   let sonst = item.feldSonst, extra = item.extra;
@@ -21752,6 +21806,7 @@ async function applyImport(zip, prefix, data){
   FIELD_NAMES.forEach(k => { const el = form.elements[k]; if (el) fillField(el, f[k]); if (k === "kinderAnzahl") buildKinder(); });
   buildKinder();
   syncCert();
+  applyBerufUI();
   ["exp", "edu"].forEach(kind => {
     $(LISTS[kind]).innerHTML = "";
     const arr = Array.isArray(data[kind]) ? data[kind].slice(0, 20) : [];
@@ -21760,7 +21815,7 @@ async function applyImport(zip, prefix, data){
       addBlock(kind);
       const blk = $(LISTS[kind]).lastElementChild;
       blk.querySelectorAll("[data-k]").forEach(el => {
-        if (kind === "exp" && ["beruf", "feld", "feldSonst", "extra"].includes(el.dataset.k)) return;
+        if (kind === "exp" && ["beruf", "berufSonst", "feld", "feldSonst", "extra"].includes(el.dataset.k)) return;
         const val = item && typeof item === "object" ? item[el.dataset.k] : undefined;
         if (el.type === "checkbox") { el.checked = val === true; el.dispatchEvent(new Event("change")); }
         else fillField(el, val);
@@ -21852,6 +21907,7 @@ function msgFor(el){
   if (el.dataset.dt || el.dataset.dtv) return "Bitte im Kalender auswählen.";
   if (el.dataset.k === "extra") return "Bitte mindestens 4 Aufgaben eintragen (eine pro Zeile).";
   if (el.dataset.k === "feldSonst") return "Bitte den Namen der Station eintragen.";
+  if (el.dataset.k === "berufSonst") return "Bitte die Bezeichnung Ihrer Tätigkeit eintragen.";
   return "Bitte ausfüllen.";
 }
 function todayStr(){ const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); }
@@ -21904,7 +21960,7 @@ function problems(){
     }
     if (st && (lines.length || !tl)) {
       const ticked = tl ? [...b.querySelectorAll(".tk")].map(c => c.dataset.t) : [];
-      const m = checkLines(lines, tl ? {min: 0, max: 6} : {min: 4, max: 10, words: 25}, ticked);
+      const m = checkLines(lines, tl ? {min: 0, max: 6} : (isAzubi() ? {min: 2, max: 12, words: 0} : {min: 4, max: 10, words: 25}), ticked);
       if (m) add(ta, m);
     }
   });
@@ -21943,6 +21999,7 @@ function badDates(d){
   const bad = [];
   if (!RE_DATE.test(d.geburtsdatum || "")) bad.push("Geburtsdatum");
   if (d.stand === "Zertifiziert" && !RE_DATE.test(d.zertDatum || "")) bad.push("Datum des Sprachzertifikats");
+  if (d.azubi && !RE_DATE.test(d.abiDatum || "")) bad.push("Datum des Abiturs");
   const chk = (list, name, live) => list.forEach((e, i) => {
     if (!RE_MONTH.test(e.von || "")) bad.push(name + " " + (i + 1) + ": Von");
     if (!(live && e.heute) && !RE_MONTH.test(e.bis || "")) bad.push(name + " " + (i + 1) + ": Bis");
@@ -21960,12 +22017,14 @@ $("#form").addEventListener("submit", async ev => {
   if (validateForm(true).length) return;
   const photoFile = $("#photo").files[0];
   if (!photoFile) { setStatus("err", "Bitte laden Sie ein Foto hoch."); return; }
-  const exp = collect("exp"), edu = collect("edu"), uni = [];
-  if (!exp.length || !edu.length) { setStatus("err", "Bitte geben Sie mindestens eine Berufserfahrung und eine Ausbildung an."); return; }
+  const az = isAzubi();
+  const exp = collect("exp"), edu = az ? [] : collect("edu"), uni = [];
+  if (!az && (!exp.length || !edu.length)) { setStatus("err", "Bitte geben Sie mindestens eine Berufserfahrung und eine Ausbildung an."); return; }
 
   const fd = Object.fromEntries(new FormData(form).entries());
-  const d = {...fd, photoFile, exp, edu, uni};
+  const d = {...fd, photoFile, exp, edu, uni, azubi: az};
   Object.keys(d).forEach(k => { if (typeof d[k] === "string") d[k] = esc(d[k]); });
+  d.berufCv = az ? "Ausbildung gesucht als " + (d.ausbildungWunsch === ANDERES ? d.ausbildungSonst : d.ausbildungWunsch) : d.beruf;
   d.id = `${d.nachname}-${d.vorname}`.replace(/\s+/g, "-");
   const base = (`${d.nachname}_${d.vorname}`.replace(/[^\wÄÖÜäöüß\-]+/g, "_").replace(/^_+|_+$/g, "")) || "Kandidat";
 
@@ -21983,11 +22042,12 @@ $("#form").addEventListener("submit", async ev => {
     const docMap = {};
     const dd = root.folder("Dokumente");
     DOCS.forEach(def => {
-      const files = [...document.getElementById(def.id).files];
+      const inp = document.getElementById(def.id);
+      const files = inp.disabled ? [] : [...inp.files];
       docMap[def.id] = [];
       files.forEach((f, i) => {
         const ext = extOf(f).replace("jpeg", "jpg");
-        const nm = `${base}_${def.key}${files.length > 1 ? "_" + (i + 1) : ""}.${ext}`;
+        const nm = `${base}_${def.id === "docPflege" && !isPflegeGrp() ? "Zertifikat_Abschlusszeugnis" : def.key}${files.length > 1 ? "_" + (i + 1) : ""}.${ext}`;
         dd.file(nm, f);
         docMap[def.id].push("Dokumente/" + nm);
       });
@@ -21999,7 +22059,7 @@ $("#form").addEventListener("submit", async ev => {
     FIELD_NAMES.forEach(k => { saved.felder[k] = d[k] ?? ""; });
     fm.file("daten.json", JSON.stringify(saved, null, 1));
     root.file("Kontaktdaten.txt", ["Kontaktdaten (stehen nicht im Lebenslauf)", "", `Name: ${d.vorname} ${d.nachname}`, `Geburtsdatum: ${fmtDate(d.geburtsdatum)}`,
-      `Telefon: ${d.telefon}`, `E-Mail: ${d.email}`, `Wohnort: ${d.plz} ${d.stadt}, ${d.wohnland}`, `Familienstand: ${d.familienstand}`, `Kinder: ${kinderTxt(d)}`, "", `Erstellt am: ${new Date().toLocaleDateString("de-DE")}`].join("\r\n"));
+      `Telefon: ${d.telefon}`, `E-Mail: ${d.email}`, `Wohnort: ${d.plz} ${d.stadt}, ${d.wohnland}`, `Familienstand: ${d.familienstand}`, `Kinder: ${kinderTxt(d)}`, ...(az ? [`Gewünschte Ausbildung: ${d.berufCv.replace("Ausbildung gesucht als ", "")}`] : []), "", `Erstellt am: ${new Date().toLocaleDateString("de-DE")}`].join("\r\n"));
     const zipBlob = await zip.generateAsync({type: "blob", compression: "DEFLATE"});
     const fname = `Bewerbung_${base}.zip`;
     const url = URL.createObjectURL(zipBlob);
@@ -22015,14 +22075,14 @@ $("#form").addEventListener("submit", async ev => {
       ${big}
       ${canShare ? '<button type="button" class="bigbtn" id="shareBtn">Paket jetzt senden (E-Mail, WhatsApp …)</button>' : ""}
       <a class="bigbtn${canShare ? " sec" : ""}" href="${url}" download="${fname}">Paket herunterladen</a>
-      <a class="bigbtn sec" href="mailto:${CONFIG.mail}?subject=${subject}">E-Mail an Valoris öffnen</a>
+      <a class="bigbtn sec" href="mailto:${CONFIG.mail}?subject=${subject}">E-Mail an Valoris Recruiting öffnen</a>
       <p><small>Falls der Download nicht startet: Auf „Paket herunterladen“ tippen. Hängen Sie die Datei dann in der E-Mail als Anhang an.<br>Tipp: Wenn sich etwas ändert, laden Sie dieses Paket oben auf der Seite wieder hoch und ändern nur die betroffenen Angaben.</small></p>`);
     const sb = document.getElementById("shareBtn");
     if (sb) sb.addEventListener("click", () => navigator.share({files: [zipFile], title: `Bewerbung: ${d.vorname} ${d.nachname}`, text: `Bewerbung für Valoris Recruiting (${CONFIG.mail})`}).catch(() => {}));
   } catch (e) {
     console.error(e);
     const info = String((e && e.message) || (e && e.type ? "Ereignis " + e.type : e)).replace(/[<>&]/g, "").slice(0, 200);
-    setStatus("err", `Beim Erstellen des Pakets ist ein Fehler aufgetreten. Bitte prüfen Sie Ihre Angaben und Dateien und versuchen Sie es erneut.<br><small style="color:#7a4a45">Technische Info (bitte an Valoris melden): ${info}</small>`);
+    setStatus("err", `Beim Erstellen des Pakets ist ein Fehler aufgetreten. Bitte prüfen Sie Ihre Angaben und Dateien und versuchen Sie es erneut.<br><small style="color:#7a4a45">Technische Info (bitte an Valoris Recruiting melden): ${info}</small>`);
   } finally {
     busy = false; btn.disabled = false; btn.textContent = BTN_TEXT; checkTranslation();
   }
